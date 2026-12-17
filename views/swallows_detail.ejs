@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>詳細表示</title>
+</head>
+<body>
+  <h1>詳細表示</h1>
+
+  <table>
+    <tr>
+      <td>ID</td>
+      <td><%= data.id %></td>
+    </tr>
+
+    <tr>
+      <td>名前</td>
+      <td><%= data.name %></td>
+    </tr>
+
+    <tr>
+      <td>背番号</td>
+      <td><%= data.number %></td>
+    </tr>
+
+    <tr>
+      <td>ポジション</td>
+      <td><%= data.position %></td>
+    </tr>
+
+    <tr>
+      <td>紹介</td>
+      <td><%= data.profile %></td>
+    </tr>
+  </table>
+
+  <a href="/swallows/edit/<%= id %>">編集</a>
+  <a href="/swallows/delete/<%= id %>">削除</a>
+  <a href="/swallows">一覧に戻る</a>
+</body>
+</html>

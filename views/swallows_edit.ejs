@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>編集</title>
+</head>
+<body>
+  <h1>編集</h1>
+
+  <form action="/swallows/update/<%= number %>" method="POST">
+    <label for="name">名前</label>
+    <input
+      type="text"
+      name="name"
+      id="name"
+      value="<%= data.name %>"
+      required
+    >
+
+    <label for="number">背番号</label>
+    <input
+      type="text"
+      name="number"
+      id="number"
+      value="<%= data.number %>"
+      required
+    >
+
+    <label for="position">ポジション</label>
+    <input
+      type="text"
+      name="position"
+      id="position"
+      value="<%= data.position %>"
+      required
+    >
+
+    <label for="profile">紹介</label>
+    <input
+      type="text"
+      name="profile"
+      id="profile"
+      value="<%= data.profile %>"
+      required
+    >
+
+    <input type="submit" value="更新">
+  </form>
+
+  <a href="/swallows/<%= number %>">詳細に戻る</a>
+</body>
+</html>

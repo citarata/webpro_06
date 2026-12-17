@@ -6,6 +6,249 @@ app.use("/public", express.static(__dirname + "/public"));
 
 app.use(express.urlencoded({ extended: true }));
 
+
+let swallows = [
+  {
+    id: 1,
+    name: "データを入力",
+    number: "データを入力",
+    position: "データを入力",
+    profile: "データを入力"
+  }
+];
+
+// ヤクルトスワローズ紹介システム
+
+// Create画面
+app.get("/swallows/create", (req, res) => {
+  res.redirect("/public/swallows_new.html");
+});
+
+// Read 一覧表示
+app.get("/swallows", (req, res) => {
+  res.render("swallows", { data: swallows });
+});
+
+// Create 新規登録
+app.post("/swallows", (req, res) => {
+  const id = swallows.length + 1;
+
+  swallows.push({
+    id: id,
+    name: req.body.name,
+    number: req.body.number,
+    position: req.body.position,
+    profile: req.body.profile
+  });
+
+  res.render("swallows", { data: swallows });
+});
+
+// Update 編集画面
+app.get("/swallows/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const data = swallows[number];
+
+  res.render("swallows_edit", {
+    number: number,
+    data: data
+  });
+});
+
+// Update 更新処理
+app.post("/swallows/update/:number", (req, res) => {
+  const number = req.params.number;
+
+  swallows[number].name = req.body.name;
+  swallows[number].number = req.body.number;
+  swallows[number].position = req.body.position;
+  swallows[number].profile = req.body.profile;
+
+  res.redirect("/swallows/" + number);
+});
+
+// Delete 削除
+app.get("/swallows/delete/:number", (req, res) => {
+  swallows.splice(req.params.number, 1);
+  res.redirect("/swallows");
+});
+
+// Read 詳細表示
+app.get("/swallows/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = swallows[number];
+
+  res.render("swallows_detail", {
+    id: number,
+    data: detail
+  });
+});
+
+
+let idols = [
+  {
+    id: 1,
+    name: "データを入力",
+    member: "データを入力",
+    debut: "データを入力",
+    profile: "データを入力"
+  }
+];
+
+// アイドルグループ紹介システム
+
+// Create画面
+app.get("/idol/create", (req, res) => {
+  res.redirect("/public/idol_new.html");
+});
+
+// Read 一覧表示
+app.get("/idol", (req, res) => {
+  res.render("idol", { data: idols });
+});
+
+// Create 新規登録
+app.post("/idol", (req, res) => {
+  const id = idols.length + 1;
+
+  idols.push({
+    id: id,
+    name: req.body.name,
+    member: req.body.member,
+    debut: req.body.debut,
+    profile: req.body.profile
+  });
+
+  res.render("idol", { data: idols });
+});
+
+// Update 編集画面
+app.get("/idol/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const data = idols[number];
+
+  res.render("idol_edit", {
+    number: number,
+    data: data
+  });
+});
+
+// Update 更新処理
+app.post("/idol/update/:number", (req, res) => {
+  const number = req.params.number;
+
+  idols[number].name = req.body.name;
+  idols[number].member = req.body.member;
+  idols[number].debut = req.body.debut;
+  idols[number].profile = req.body.profile;
+
+  res.redirect("/idol/" + number);
+});
+
+// Delete 削除
+app.get("/idol/delete/:number", (req, res) => {
+  idols.splice(req.params.number, 1);
+  res.redirect("/idol");
+});
+
+// Read 詳細表示
+app.get("/idol/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = idols[number];
+
+  res.render("idol_detail", {
+    id: number,
+    data: detail
+  });
+});
+
+let menus = [
+  {
+    id: 1,
+    name: "データを入力",
+    category: "データを入力",
+    price: "データを入力",
+    description: "データを入力"
+  }
+];
+
+// おぼんdeごはんメニュー表
+
+// Create画面
+app.get("/menu/create", (req, res) => {
+  res.redirect("/public/menu_new.html");
+});
+
+// Read 一覧表示
+app.get("/menu", (req, res) => {
+  res.render("menu", { data: menus });
+});
+
+// Create 新規登録
+app.post("/menu", (req, res) => {
+  const id = menus.length + 1;
+
+  menus.push({
+    id: id,
+    name: req.body.name,
+    category: req.body.category,
+    price: req.body.price,
+    description: req.body.description
+  });
+
+  res.render("menu", { data: menus });
+});
+
+// Update 編集画面
+app.get("/menu/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const data = menus[number];
+
+  res.render("menu_edit", {
+    number: number,
+    data: data
+  });
+});
+
+// Update 更新処理
+app.post("/menu/update/:number", (req, res) => {
+  const number = req.params.number;
+
+  menus[number].name = req.body.name;
+  menus[number].category = req.body.category;
+  menus[number].price = req.body.price;
+  menus[number].description = req.body.description;
+
+  res.redirect("/menu/" + number);
+});
+
+// Delete 削除
+app.get("/menu/delete/:number", (req, res) => {
+  menus.splice(req.params.number, 1);
+  res.redirect("/menu");
+});
+
+// Read 詳細表示
+app.get("/menu/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = menus[number];
+
+  res.render("menu_detail", {
+    id: number,
+    data: detail
+  });
+});
+
+
+
+
+
+
+
+
+
+
+
 let station = [
   { id:1, code:"JE01", name:"東京駅"},
   { id:2, code:"JE07", name:"舞浜駅"},
@@ -33,6 +276,15 @@ app.get("/keiyo2", (req, res) => {
 // Create
 app.get("/keiyo2/create", (req, res) => {
   res.redirect('/public/keiyo2_new.html');
+});
+
+// Delete
+app.get("/keiyo2/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  station2.splice( req.params.number, 1 );
+  res.redirect('/keiyo2' );
 });
 
 // Create

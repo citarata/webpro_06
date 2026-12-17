@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>おぼんdeごはんメニュー表</title>
+</head>
+<body>
+  <h1>おぼんdeごはんメニュー表</h1>
+
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>メニュー名</th>
+    </tr>
+
+    <% let number = 0; %>
+
+    <% for (let row of data) { %>
+      <tr>
+        <td><%= row.id %></td>
+        <td>
+          <a href="/menu/<%= number %>">
+            <%= row.name %>
+          </a>
+        </td>
+      </tr>
+
+      <% number += 1; %>
+    <% } %>
+  </table>
+
+  <a href="/menu/create">追加</a>
+</body>
+</html>
