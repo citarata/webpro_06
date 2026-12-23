@@ -2,10 +2,10 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>詳細表示</title>
+  <title>CUTIE STREET メンバー詳細</title>
 </head>
 <body>
-  <h1>詳細表示</h1>
+  <h1>CUTIE STREET メンバー詳細</h1>
 
   <table>
     <tr>
@@ -14,22 +14,36 @@
     </tr>
 
     <tr>
-      <td>グループ名</td>
+      <td>メンバー名</td>
       <td><%= data.name %></td>
     </tr>
 
     <tr>
-      <td>メンバー</td>
-      <td><%= data.member %></td>
+      <td>写真</td>
+      <td>
+        <img src="/public/images/<%= data.image %>"
+             alt="<%= data.name %>"
+             width="200">
+      </td>
     </tr>
 
     <tr>
-      <td>デビュー</td>
-      <td><%= data.debut %></td>
+      <td>メンバーカラー</td>
+      <td><%= data.color %></td>
     </tr>
 
     <tr>
-      <td>紹介</td>
+      <td>生年月日</td>
+      <td><%= data.birthday %></td>
+    </tr>
+
+    <tr>
+      <td>センター曲</td>
+      <td><%= data.centerSong %></td>
+    </tr>
+
+    <tr>
+      <td>紹介文</td>
       <td><%= data.profile %></td>
     </tr>
   </table>

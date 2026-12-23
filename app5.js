@@ -1,3 +1,5 @@
+"use strict";
+
 const express = require("express");
 const app = express();
 
@@ -8,13 +10,16 @@ app.use(express.urlencoded({ extended: true }));
 
 
 let swallows = [
-  {
-    id: 1,
-    name: "データを入力",
-    number: "データを入力",
-    position: "データを入力",
-    profile: "データを入力"
-  }
+    {id: 1,name: "山野太一",number: "26",position: "ピッチャー",profile: "今季のヤクルトで一番希望の持てた選手。石川雅規以来11年振りとなる左腕の二桁勝利を達成。武器はスライダーで今季三冠王を取った佐藤輝明選手が変化球ランキングで一位につけるほどのキレと変化量を持つ。神宮でこの成績を残せる選手はなかなか出てこないと思うので来季もこれ以上の成績を期待したい。",image :"yamano.jpg"},
+    {id: 2,name: "古賀優大",number: "2",position: "キャッチャー",profile: "ヤクルトの正捕手にして選手会長。かなりの強肩で盗塁阻止率が5割の年もある。またバッティングも良く、長打は少ないが打率は高い。打球速度はNPBの中でもかなり速い方なのだが角度がつかないので、そこさえ改善できれば二桁HRも夢じゃない。ヤクルトにしては怪我が少ない稀有な選手なので来季もチームを引っ張って欲しい。",image :"koga.jpg"},
+    {id: 3,name: "オスナ",number: "13",position: "ファースト",profile: "いろいろな事故が重なり出場試合数を大きく減らした。その事故の影響によりフォームの変更を余儀なくされたため、打率・HRともに来日後最低の数字となった。シーズン終盤ではフォームが固まってきたのか9月のOPSは例年通りぐらいになっているので、契約最終年となる来季はキャリアハイを残してほしい。",image :"osuna.jpg"},
+    {id: 4,name: "内山壮真",number: "3",position: "セカンド",profile: "才能あふれる若手。捕手としてプロ入りしたが、昨シーズンは外野、今季は戦場を内野に移し、セカンドで88試合出場した。バッティングが良く、主に外野で出場した昨シーズンは、規定到達・OPS.712を記録した。今季は慣れないポジションといいうこともあり好守に精細を欠いたが、打席の内容自体はよく、守備も不安定ながら範囲はあるので来季の活躍に期待したい。",image :"uchiyama.jpeg"},
+    {id: 5,name: "武岡龍世",number: "60",position: "サード",profile: "三塁に加え二遊間も守れるユーティリティプレイヤー。守備・走塁が武器の選手だがシーズン前半はバッティングでも輝きを見せた。元々パンチ力のある打撃や格上相手に強いなど面白い特性のあるサブ選手という感じだったが、シーズン前半の打撃ができればまだ固定されていないサードのスタメンになれる。今のスワローズのウィークポイントであるサードを埋めて欲しい。",image :"takeoka.jpeg"},
+    {id: 6,name: "長岡秀樹",number: "7",position: "ショート",profile: "最多安打・ゴールデングラブ獲得経験のある攻守に秀でている選手。最近は膝の怪我の影響や疲労で守備範囲はかなり狭まっているが、ハンドリングは華麗で肩も強い。25歳ながらベテランの貫禄があり、ヤクルトの精神的支柱になっている。ショートの特性上仕方ないがフル出場するとパフォーマンスが落ちてくるので、1年戦える体力があれば最多安打・ゴールデングラブの同時受賞も夢じゃないだろう。",image :"nagaoka.jpg"},
+    {id: 7,name: "ドミンゴ・サンタナ",number: "25",position: "レフト",profile: "打撃最強外国人。昨シーズンは怪我によりシーズンの半分を欠場していたが今年はほぼフルで1軍にいた。リハビリ明けなため調子は良くなさそうだったが、HR 17本・OPS.815という好成績を残した。守備は壊滅的だが来年からはDHが導入されるためその打棒をフルブ発揮してくれるだろう。オスナとともにヤクルトに残ってくれた偉人。",image :"santana.jpeg"},
+    {id: 8,name: "岩田幸宏",number: "64",position: "センター",profile: "俺の推し選手。今季39盗塁で盗塁王を獲得したスピードスター。足がめちゃくちゃ早く、2024年では一塁到達速度があの周到右京良織早かった。その俊足を生かしたセンター守備は範囲がめちゃくちゃ広く、打球の判断も良い。ただ球際が弱かったり、落球のなどの大ポカをたまにやらかす。バッティングも長打こそないがバットに当てるのが上手く粘って四球を選んだり、俊足をいかした内野安打ができる。広角に打ち分けられるので選球眼ともう少しパワーがあればバッティング系のタイトルも狙える。来季は最高出塁率・盗塁王・ゴールデングラブをとってほしい。",image :"iwata.webp"},
+    {id: 9,name: "増田珠",number: "63",position: "ライト",profile: "今季のヤクルトを代表する選手。オールスターにも出場し、最終的にリーグ２位の打率を残した。ソフトバンクから戦力外で移籍してきた苦労人で、明るいキャラや直向きな姿勢がこのような結果をもたらしたと思っている。年々成長を遂げているため来年は3割15本90打点ぐらいの成績をとってほしい。",image :"masuda.webp"},
+    {id: 10,name: "山田哲人",number: "1",position: "ファースト",profile: "頼れる燕のキャプテン。今季は怪我でほぼ欠場でシーズン終盤までリハビリが続いた。出場試合数30ながら本塁打2、打率.268と近年下降気味の成績の中では希望の持てる成績となった。主戦場はセカンドからファーストとなり、体の負担も軽減されるため来季の復活に期待したい。",image :"ymada.jpeg"},
 ];
 
 // ヤクルトスワローズ紹介システム
@@ -38,7 +43,8 @@ app.post("/swallows", (req, res) => {
     name: req.body.name,
     number: req.body.number,
     position: req.body.position,
-    profile: req.body.profile
+    profile: req.body.profile,
+    image: req.body.image
   });
 
   res.render("swallows", { data: swallows });
@@ -63,6 +69,7 @@ app.post("/swallows/update/:number", (req, res) => {
   swallows[number].number = req.body.number;
   swallows[number].position = req.body.position;
   swallows[number].profile = req.body.profile;
+  swallows[number].image = req.body.image;
 
   res.redirect("/swallows/" + number);
 });
@@ -85,17 +92,82 @@ app.get("/swallows/:number", (req, res) => {
 });
 
 
+// CUTIE STREET メンバー紹介システム
+
 let idols = [
   {
     id: 1,
-    name: "データを入力",
-    member: "データを入力",
-    debut: "データを入力",
-    profile: "データを入力"
-  }
+    name: "古澤里紗",
+    image: "hurusawa.jpeg",
+    color: "メンバーカラー",
+    birthday: "生年月日",
+    centerSong: "センター曲",
+    profile: "紹介文"
+  },
+  {
+    id: 2,
+    name: "佐野愛花",
+    image: "sano.jpeg",
+    color: "メンバーカラー",
+    birthday: "生年月日",
+    centerSong: "センター曲",
+    profile: "紹介文"
+  },
+  {
+    id: 3,
+    name: "板倉可奈",
+    image: "itakura.jpeg",
+    color: "メンバーカラー",
+    birthday: "生年月日",
+    centerSong: "センター曲",
+    profile: "紹介文"
+  },
+  {
+    id: 4,
+    name: "増田彩乃",
+    image: "masuda.jpeg",
+    color: "メンバーカラー",
+    birthday: "生年月日",
+    centerSong: "センター曲",
+    profile: "紹介文"
+  },
+  {
+    id: 5,
+    name: "川本笑瑠",
+    image: "kawamoto.jpeg",
+    color: "メンバーカラー",
+    birthday: "生年月日",
+    centerSong: "センター曲",
+    profile: "紹介文"
+  },
+  {
+    id: 6,
+    name: "梅田みゆ",
+    image: "umeda.jpeg",
+    color: "メンバーカラー",
+    birthday: "生年月日",
+    centerSong: "センター曲",
+    profile: "紹介文"
+  },
+  {
+    id: 7,
+    name: "真鍋凪咲",
+    image: "manabe.jpeg",
+    color: "メンバーカラー",
+    birthday: "生年月日",
+    centerSong: "センター曲",
+    profile: "紹介文"
+  },
+  {
+    id: 8,
+    name: "桜庭遥花",
+    image: "sakuraba.jpeg",
+    color: "メンバーカラー",
+    birthday: "生年月日",
+    centerSong: "センター曲",
+    profile: "紹介文"
+  },
 ];
-
-// アイドルグループ紹介システム
 
 // Create画面
 app.get("/idol/create", (req, res) => {
@@ -114,8 +186,10 @@ app.post("/idol", (req, res) => {
   idols.push({
     id: id,
     name: req.body.name,
-    member: req.body.member,
-    debut: req.body.debut,
+    image: req.body.image,
+    color: req.body.color,
+    birthday: req.body.birthday,
+    centerSong: req.body.centerSong,
     profile: req.body.profile
   });
 
@@ -138,8 +212,10 @@ app.post("/idol/update/:number", (req, res) => {
   const number = req.params.number;
 
   idols[number].name = req.body.name;
-  idols[number].member = req.body.member;
-  idols[number].debut = req.body.debut;
+  idols[number].image = req.body.image;
+  idols[number].color = req.body.color;
+  idols[number].birthday = req.body.birthday;
+  idols[number].centerSong = req.body.centerSong;
   idols[number].profile = req.body.profile;
 
   res.redirect("/idol/" + number);

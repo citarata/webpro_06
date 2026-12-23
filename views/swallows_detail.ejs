@@ -32,6 +32,14 @@
       <td>紹介</td>
       <td><%= data.profile %></td>
     </tr>
+    <tr>
+  <td>写真</td>
+  <td>
+    <img src="/public/images/<%= data.image %>"
+         alt="<%= data.name %>"
+         width="200">
+  </td>
+</tr>
   </table>
 
   <a href="/swallows/edit/<%= id %>">編集</a>

@@ -2,47 +2,35 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>編集</title>
+  <title>CUTIE STREET メンバー編集</title>
 </head>
 <body>
-  <h1>編集</h1>
+  <h1>CUTIE STREET メンバー編集</h1>
 
   <form action="/idol/update/<%= number %>" method="POST">
-    <label for="name">グループ名</label>
-    <input
-      type="text"
-      name="name"
-      id="name"
-      value="<%= data.name %>"
-      required
-    >
+    <label for="name">メンバー名</label>
+    <input type="text" name="name" id="name"
+           value="<%= data.name %>" required>
 
-    <label for="member">メンバー</label>
-    <input
-      type="text"
-      name="member"
-      id="member"
-      value="<%= data.member %>"
-      required
-    >
+    <label for="image">写真ファイル名</label>
+    <input type="text" name="image" id="image"
+           value="<%= data.image %>" required>
 
-    <label for="debut">デビュー</label>
-    <input
-      type="text"
-      name="debut"
-      id="debut"
-      value="<%= data.debut %>"
-      required
-    >
+    <label for="color">メンバーカラー</label>
+    <input type="text" name="color" id="color"
+           value="<%= data.color %>" required>
 
-    <label for="profile">紹介</label>
-    <input
-      type="text"
-      name="profile"
-      id="profile"
-      value="<%= data.profile %>"
-      required
-    >
+    <label for="birthday">生年月日</label>
+    <input type="text" name="birthday" id="birthday"
+           value="<%= data.birthday %>" required>
+
+    <label for="centerSong">センター曲</label>
+    <input type="text" name="centerSong" id="centerSong"
+           value="<%= data.centerSong %>" required>
+
+    <label for="profile">紹介文</label>
+    <input type="text" name="profile" id="profile"
+           value="<%= data.profile %>" required>
 
     <input type="submit" value="更新">
   </form>
