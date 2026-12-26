@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="UTF-8"><title>カテゴリー別メニュー</title></head>
+<body>
+<h1><%= category %></h1>
+<table>
+<tr><th>ID</th><th>メニュー名</th><th>価格（税込）</th></tr>
+<% for (let row of data) { %>
+<tr>
+  <td><%= row.item.id %></td>
+  <td><a href="/menu/<%= row.number %>"><%= row.item.name %></a></td>
+  <td><%= row.item.price %>円</td>
+</tr>
+<% } %>
+</table>
+<a href="/menu">カテゴリー一覧に戻る</a>
+</body>
+</html>

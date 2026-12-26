@@ -238,81 +238,133 @@ app.get("/idol/:number", (req, res) => {
   });
 });
 
+
+//おぼんでごはん紹介システム
 let menus = [
-  {
-    id: 1,
-    name: "データを入力",
-    category: "データを入力",
-    price: "データを入力",
-    description: "データを入力"
-  }
+  { id: 1, name: "麦富士豚のすりおろし野菜ソース", category: "お肉の定食", price: 1580, description: "お肉の定食" },
+  { id: 2, name: "鶏の南蛮揚げ 味噌タルタル", category: "お肉の定食", price: 1480, description: "お肉の定食" },
+  { id: 3, name: "国産豚肉雪国育ちの生姜焼き", category: "お肉の定食", price: 1530, description: "お肉の定食" },
+  { id: 4, name: "シビ辛厚揚げと南瓜のマーボー", category: "お肉の定食", price: 1480, description: "お肉の定食" },
+  { id: 5, name: "贅沢！黒毛和牛のすき焼き鍋", category: "お肉の定食", price: 1980, description: "お肉の定食" },
+  { id: 6, name: "五穀ひじきと豆腐のハンバーグ野菜あん", category: "お肉の定食", price: 1350, description: "お肉の定食" },
+  { id: 7, name: "ごろごろ根菜と鶏肉の黒酢ソース", category: "お肉の定食", price: 1480, description: "お肉の定食" },
+  { id: 8, name: "めかじきのはちみつ生姜照り焼きソース", category: "お魚の定食", price: 1620, description: "お魚の定食" },
+  { id: 9, name: "びんちょうまぐろのレアカツ おろしぽん酢", category: "お魚の定食", price: 1620, description: "お魚の定食" },
+  { id: 10, name: "ホッケの明太マヨ焼き", category: "お魚の定食", price: 1430, description: "お魚の定食" },
+  { id: 11, name: "カラスガレイの醤油こうじバター焼き", category: "お魚の定食", price: 1580, description: "お魚の定食" },
+  { id: 12, name: "赤魚の唐揚げ 湯葉あんかけ", category: "お魚の定食", price: 1380, description: "お魚の定食" },
+  { id: 13, name: "とろサバの唐揚げ 油淋鶏ソース", category: "お魚の定食", price: 1350, description: "お魚の定食" },
+  { id: 14, name: "サーモンの生姜醤油ソース", category: "熱々！鉄板メニュー", price: 1650, description: "熱々！鉄板メニュー" },
+  { id: 15, name: "三元豚かつのみぞれ煮", category: "熱々！鉄板メニュー", price: 1580, description: "熱々！鉄板メニュー" },
+  { id: 16, name: "牛肉のスタミナプルコギ風炒め", category: "熱々！鉄板メニュー", price: 1580, description: "熱々！鉄板メニュー" },
+  { id: 17, name: "贅沢！海の幸丼", category: "おぼんdeどんぶり", price: 1530, description: "おぼんdeどんぶり" },
+  { id: 18, name: "サーモンといくらのアボカド丼", category: "おぼんdeどんぶり", price: 1380, description: "おぼんdeどんぶり" },
+  { id: 19, name: "国産牛肩ロースの焼肉丼 とろろ添え", category: "おぼんdeどんぶり", price: 1650, description: "おぼんdeどんぶり" },
+  { id: 20, name: "鶏の南蛮揚げ＋銀鮭の塩麹焼き定食", category: "コンボ定食", price: 1730, description: "コンボ定食" },
+  { id: 21, name: "国産豚の生姜焼き＋とろサバの唐揚げ油淋鶏ソース定食", category: "コンボ定食", price: 1730, description: "コンボ定食" },
+  { id: 22, name: "黒毛和牛のすき焼き鍋うどん", category: "おぼんdeうどん", price: 1780, description: "おぼんdeうどん" },
+  { id: 23, name: "ごぼうのかき揚げうどん", category: "おぼんdeうどん", price: 1480, description: "おぼんdeうどん" },
+  { id: 24, name: "釜揚げしらすの明太うどん", category: "おぼんdeうどん", price: 1430, description: "おぼんdeうどん" },
+  { id: 25, name: "牛肉と茄子のつけうどん", category: "おぼんdeうどん", price: 1430, description: "おぼんdeうどん" },
+  { id: 26, name: "ねばとろつけうどん", category: "おぼんdeうどん", price: 1350, description: "おぼんdeうどん" },
+  { id: 27, name: "おぼんdeおこさまランチ", category: "おぼんdeおこさまセット", price: 890, description: "おぼんdeおこさまセット" },
+  { id: 28, name: "おこさまうどんセット", category: "おぼんdeおこさまセット", price: 820, description: "おぼんdeおこさまセット" },
+  { id: 29, name: "おこさまパンケーキセット", category: "おぼんdeおこさまセット", price: 780, description: "おぼんdeおこさまセット" },
+  { id: 30, name: "フライドポテト", category: "おぼんdeおこさまセット", price: 350, description: "おぼんdeおこさまセット" },
+  { id: 31, name: "おこさまうどん（単品）※うどんのみ", category: "おぼんdeおこさまセット", price: 460, description: "おぼんdeおこさまセット" },
+  { id: 32, name: "しっとりバスクチーズケーキ", category: "おぼんnoケーキ", price: 780, description: "おぼんnoケーキ" },
+  { id: 33, name: "ミルクアイス on the アップルパイ", category: "おぼんnoケーキ", price: 860, description: "おぼんnoケーキ" },
+  { id: 34, name: "濃厚抹茶チョコレートテリーヌ", category: "おぼんnoケーキ", price: 780, description: "おぼんnoケーキ" },
+  { id: 35, name: "長崎カステラ いちごソース", category: "おぼんnoケーキ", price: 580, description: "おぼんnoケーキ" },
+  { id: 36, name: "ハーフ2種盛り しっとりバスクチーズケーキ＆濃厚抹茶チョコレートテリーヌ", category: "おぼんnoケーキ", price: 880, description: "おぼんnoケーキ" },
+  { id: 37, name: "抹茶わらびもちクリームあんみつ", category: "あんみつと和素材の自家製アイス", price: 580, description: "あんみつと和素材の自家製アイス" },
+  { id: 38, name: "お芋クリームあんみつ", category: "あんみつと和素材の自家製アイス", price: 580, description: "あんみつと和素材の自家製アイス" },
+  { id: 39, name: "北海道牧場のミルクアイス", category: "あんみつと和素材の自家製アイス", price: 380, description: "あんみつと和素材の自家製アイス" },
+  { id: 40, name: "濃い抹茶アイス", category: "あんみつと和素材の自家製アイス", price: 380, description: "あんみつと和素材の自家製アイス" },
+  { id: 41, name: "いちごミルクアイス", category: "あんみつと和素材の自家製アイス", price: 380, description: "あんみつと和素材の自家製アイス" },
+  { id: 42, name: "ブレンドコーヒー", category: "ドリンク", price: 400, description: "ドリンク" },
+  { id: 43, name: "アイスコーヒー", category: "ドリンク", price: 400, description: "ドリンク" },
+  { id: 44, name: "カフェ・ラテ（ホット・アイス）", category: "ドリンク", price: 450, description: "ドリンク" },
+  { id: 45, name: "カフェ・カプチーノ（ホット）", category: "ドリンク", price: 450, description: "ドリンク" },
+  { id: 46, name: "カフェ・モカ（ホット・アイス）", category: "ドリンク", price: 450, description: "ドリンク" },
+  { id: 47, name: "紅茶（レモン・ミルク）", category: "ドリンク", price: 350, description: "ドリンク" }
 ];
 
-// おぼんdeごはんメニュー表
+let categories = [
+  { key: "meat", name: "お肉の定食" },
+  { key: "fish", name: "お魚の定食" },
+  { key: "teppan", name: "熱々！鉄板メニュー" },
+  { key: "donburi", name: "おぼんdeどんぶり" },
+  { key: "combo", name: "コンボ定食" },
+  { key: "udon", name: "おぼんdeうどん" },
+  { key: "kids", name: "おぼんdeおこさまセット" },
+  { key: "cake", name: "おぼんnoケーキ" },
+  { key: "sweets", name: "あんみつと和素材の自家製アイス" },
+  { key: "drink", name: "ドリンク" }
+];
 
-// Create画面
+// カテゴリー一覧
+app.get("/menu", (req, res) => {
+  res.render("menu", { data: categories });
+});
+
+// 新規登録画面
 app.get("/menu/create", (req, res) => {
   res.redirect("/public/menu_new.html");
 });
 
-// Read 一覧表示
-app.get("/menu", (req, res) => {
-  res.render("menu", { data: menus });
+// カテゴリー別の商品一覧
+app.get("/menu/category/:category", (req, res) => {
+  const category = categories.find(row => row.key == req.params.category);
+  if (!category) return res.status(404).send("カテゴリーが見つかりません");
+  let rows = [];
+  for (let i = 0; i < menus.length; i++) {
+    if (menus[i].category == category.name) {
+      rows.push({ number: i, item: menus[i] });
+    }
+  }
+  res.render("menu_category", { category: category.name, data: rows });
 });
 
-// Create 新規登録
+// 新規登録
 app.post("/menu", (req, res) => {
   const id = menus.length + 1;
-
   menus.push({
     id: id,
     name: req.body.name,
     category: req.body.category,
-    price: req.body.price,
+    price: Number(req.body.price),
     description: req.body.description
   });
-
-  res.render("menu", { data: menus });
+  res.redirect("/menu");
 });
 
-// Update 編集画面
+// 編集画面
 app.get("/menu/edit/:number", (req, res) => {
   const number = req.params.number;
-  const data = menus[number];
-
-  res.render("menu_edit", {
-    number: number,
-    data: data
-  });
+  res.render("menu_edit", { number: number, data: menus[number] });
 });
 
-// Update 更新処理
+// 更新処理
 app.post("/menu/update/:number", (req, res) => {
   const number = req.params.number;
-
   menus[number].name = req.body.name;
   menus[number].category = req.body.category;
-  menus[number].price = req.body.price;
+  menus[number].price = Number(req.body.price);
   menus[number].description = req.body.description;
-
   res.redirect("/menu/" + number);
 });
 
-// Delete 削除
+// 削除処理
 app.get("/menu/delete/:number", (req, res) => {
   menus.splice(req.params.number, 1);
   res.redirect("/menu");
 });
 
-// Read 詳細表示
+// 商品詳細
 app.get("/menu/:number", (req, res) => {
   const number = req.params.number;
-  const detail = menus[number];
-
-  res.render("menu_detail", {
-    id: number,
-    data: detail
-  });
+  res.render("menu_detail", { id: number, data: menus[number] });
 });
 
 

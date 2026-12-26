@@ -1,33 +1,15 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <title>新規登録</title>
-</head>
+<head><meta charset="UTF-8"><title>メニュー新規登録</title></head>
 <body>
-  <h1>新規登録</h1>
-
-  <form action="/menu" method="POST">
-    <label for="name">メニュー名</label>
-    <input type="text" name="name" id="name" required>
-
-    <label for="category">カテゴリー</label>
-    <input type="text" name="category" id="category" required>
-
-    <label for="price">価格</label>
-    <input type="number" name="price" id="price" required>
-
-    <label for="description">説明</label>
-    <input
-      type="text"
-      name="description"
-      id="description"
-      required
-    >
-
-    <input type="submit" value="登録">
-  </form>
-
-  <a href="/menu">一覧に戻る</a>
+<h1>メニュー新規登録</h1>
+<form action="/menu" method="POST">
+<label for="name">メニュー名</label><input type="text" name="name" id="name" required>
+<label for="category">カテゴリー</label><input type="text" name="category" id="category" required>
+<label for="price">価格（税込）</label><input type="number" name="price" id="price" required>
+<label for="description">説明</label><input type="text" name="description" id="description" required>
+<input type="submit" value="登録">
+</form>
+<a href="/menu">一覧に戻る</a>
 </body>
 </html>

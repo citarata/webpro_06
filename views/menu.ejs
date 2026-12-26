@@ -1,34 +1,15 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <title>おぼんdeごはんメニュー表</title>
-</head>
+<head><meta charset="UTF-8"><title>おぼんdeごはん カテゴリー一覧</title></head>
 <body>
-  <h1>おぼんdeごはんメニュー表</h1>
-
-  <table>
-    <tr>
-      <th>ID</th>
-      <th>メニュー名</th>
-    </tr>
-
-    <% let number = 0; %>
-
-    <% for (let row of data) { %>
-      <tr>
-        <td><%= row.id %></td>
-        <td>
-          <a href="/menu/<%= number %>">
-            <%= row.name %>
-          </a>
-        </td>
-      </tr>
-
-      <% number += 1; %>
-    <% } %>
-  </table>
-
-  <a href="/menu/create">追加</a>
+<h1>おぼんdeごはん メニュー紹介</h1>
+<h2>カテゴリー一覧</h2>
+<ul>
+<% for (let row of data) { %>
+  <li><a href="/menu/category/<%= row.key %>"><%= row.name %></a></li>
+<% } %>
+</ul>
+<p><a href="/menu/create">追加</a></p>
+<p>価格は税込です。店舗によって提供メニューが異なる場合があります。</p>
 </body>
 </html>
